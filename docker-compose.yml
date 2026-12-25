@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: academy
+    ports: ["127.0.0.1:5432:5432"]   # this machine only — never publish the database to the network
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro   # runs 01_schema.sql then 02_auth_tables.sql on first start only
+volumes:
+  pgdata:
+

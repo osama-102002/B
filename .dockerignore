@@ -1,0 +1,7 @@
+**/bin
+**/obj
+.git
+.vs
+*.http
+docker-compose*.yml
+.env
